@@ -26,3 +26,20 @@ test_results.txt
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Model calibration and backup artifacts
+artifacts/calibration/
+artifacts/backups/
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.pt
+artifacts/*.parquet
+artifacts/*.npy
+
+# Python build artifacts
+*.egg-info/
+build/
+dist/
+
+# Generated training metadata
+artifacts/metadata/
