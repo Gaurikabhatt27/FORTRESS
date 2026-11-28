@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  fortress-app:
+    build: .
+    ports:
+      - "8501:8501"
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    environment:
+      - DATABASE_ENABLED=true
+      - DEV_MODE=false
+

@@ -1,0 +1,15 @@
+{
+  "selected_supervised_model": "xgboost",
+  "selection_criterion": "validation_pr_auc (average_precision)",
+  "validation_pr_aucs": {
+    "logistic_regression": 0.32797949416400957,
+    "random_forest": 0.40728848286754327,
+    "xgboost": 0.4604158402439802
+  },
+  "model_statuses": {
+    "logistic_regression": "success",
+    "random_forest": "success",
+    "xgboost": "success",
+    "autoencoder": "success"
+  }
+}

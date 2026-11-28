@@ -1,0 +1,147 @@
+{
+  "timestamp": "20261128_163912",
+  "models": {
+    "logistic_regression": {
+      "status": "success",
+      "path": "C:\\Users\\gauri\\OneDrive\\Desktop\\FORTRESS\\artifacts\\models\\logistic_regression.joblib",
+      "config_used": {
+        "enabled": true,
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "C": 1.0
+      },
+      "train_samples": 413378,
+      "val_samples": 59054,
+      "n_features": 448,
+      "start_time": "2026-11-28T16:24:20.014412+00:00",
+      "end_time": "2026-11-28T16:27:23.452545+00:00",
+      "duration_seconds": 183.438133
+    },
+    "random_forest": {
+      "status": "success",
+      "path": "C:\\Users\\gauri\\OneDrive\\Desktop\\FORTRESS\\artifacts\\models\\random_forest.joblib",
+      "config_used": {
+        "enabled": true,
+        "n_estimators": 200,
+        "max_depth": 15,
+        "class_weight": "balanced",
+        "n_jobs": 4,
+        "min_samples_leaf": 5
+      },
+      "train_samples": 413378,
+      "val_samples": 59054,
+      "n_features": 448,
+      "start_time": "2026-11-28T16:27:23.780588+00:00",
+      "end_time": "2026-11-28T16:29:02.215997+00:00",
+      "duration_seconds": 98.435409
+    },
+    "xgboost": {
+      "status": "success",
+      "path": "C:\\Users\\gauri\\OneDrive\\Desktop\\FORTRESS\\artifacts\\models\\xgboost.joblib",
+      "config_used": {
+        "enabled": true,
+        "n_estimators": 300,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "use_scale_pos_weight": true,
+        "eval_metric": "aucpr",
+        "early_stopping_rounds": 20,
+        "tree_method": "hist",
+        "n_jobs": 4
+      },
+      "train_samples": 413378,
+      "val_samples": 59054,
+      "n_features": 448,
+      "start_time": "2026-11-28T16:29:02.341526+00:00",
+      "end_time": "2026-11-28T16:29:46.524800+00:00",
+      "duration_seconds": 44.183274
+    },
+    "autoencoder": {
+      "status": "success",
+      "path": "C:\\Users\\gauri\\OneDrive\\Desktop\\FORTRESS\\artifacts\\models\\autoencoder.pt",
+      "config_used": {
+        "enabled": true,
+        "input_dim": null,
+        "encoder_dims": [
+          128,
+          64,
+          32
+        ],
+        "decoder_dims": [
+          32,
+          64,
+          128
+        ],
+        "latent_dim": 16,
+        "dropout": 0.2,
+        "learning_rate": 0.001,
+        "batch_size": 512,
+        "epochs": 50,
+        "patience": 5,
+        "train_on_legitimate_only": true,
+        "max_training_samples": 100000,
+        "anomaly_threshold_percentile": 95
+      },
+      "train_samples": 413378,
+      "val_samples": 59054,
+      "n_features": 448,
+      "start_time": "2026-11-28T16:29:46.653703+00:00",
+      "end_time": "2026-11-28T16:39:11.872438+00:00",
+      "duration_seconds": 565.218735
+    }
+  },
+  "config_snapshot": {
+    "logistic_regression": {
+      "enabled": true,
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    "random_forest": {
+      "enabled": true,
+      "n_estimators": 200,
+      "max_depth": 15,
+      "class_weight": "balanced",
+      "n_jobs": 4,
+      "min_samples_leaf": 5
+    },
+    "xgboost": {
+      "enabled": true,
+      "n_estimators": 300,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "use_scale_pos_weight": true,
+      "eval_metric": "aucpr",
+      "early_stopping_rounds": 20,
+      "tree_method": "hist",
+      "n_jobs": 4
+    },
+    "autoencoder": {
+      "enabled": true,
+      "input_dim": null,
+      "encoder_dims": [
+        128,
+        64,
+        32
+      ],
+      "decoder_dims": [
+        32,
+        64,
+        128
+      ],
+      "latent_dim": 16,
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "batch_size": 512,
+      "epochs": 50,
+      "patience": 5,
+      "train_on_legitimate_only": true,
+      "max_training_samples": 100000,
+      "anomaly_threshold_percentile": 95
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "timestamp": "20261127_182222",
+  "models": {
+    "logistic_regression": {
+      "status": "success",
+      "path": "C:\\Users\\gauri\\AppData\\Local\\Temp\\pytest-of-gauri\\pytest-15\\test_model_trainer_respects_en0\\models\\logistic_regression.joblib",
+      "config_used": {
+        "enabled": true,
+        "max_iter": 100
+      },
+      "train_samples": 200,
+      "val_samples": 80,
+      "n_features": 12,
+      "start_time": "2026-11-27T18:22:22.256471+00:00",
+      "end_time": "2026-11-27T18:22:22.269603+00:00",
+      "duration_seconds": 0.013132
+    },
+    "random_forest": {
+      "status": "disabled",
+      "path": null,
+      "enabled": false
+    },
+    "xgboost": {
+      "status": "disabled",
+      "path": null,
+      "enabled": false
+    },
+    "autoencoder": {
+      "status": "disabled",
+      "path": null,
+      "enabled": false
+    }
+  },
+  "config_snapshot": {
+    "logistic_regression": {
+      "enabled": true,
+      "max_iter": 100
+    },
+    "random_forest": {
+      "enabled": false
+    },
+    "xgboost": {
+      "enabled": false
+    },
+    "autoencoder": {
+      "enabled": false
+    }
+  }
+}

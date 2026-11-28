@@ -1,0 +1,115 @@
+# FORTRESS Configuration
+project:
+  name: "FORTRESS"
+  version: "1.0.0"
+  description: "Fraud Detection & Risk Intelligence Platform"
+  random_seed: 42
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  transaction_file: "train_transaction.csv"
+  identity_file: "train_identity.csv"
+  test_transaction_file: "test_transaction.csv"
+  test_identity_file: "test_identity.csv"
+  sample_size: null
+  dev_sample_size: 50000
+  dev_mode: false
+
+preprocessing:
+  train_size: 0.7
+  cal_size: 0.1
+  val_size: 0.1
+  test_size: 0.1
+  time_based_split: true
+  numeric_impute_strategy: "median"
+  categorical_impute_strategy: "mode"
+  max_categorical_cardinality: 50
+  scale_numeric: true
+
+feature_engineering:
+  amount_log_transform: true
+  time_features: true
+  missingness_indicators: true
+  interaction_features: true
+  aggregation_features: true
+
+models:
+  logistic_regression:
+    enabled: true
+    max_iter: 5000
+    class_weight: "balanced"
+    C: 1.0
+
+  random_forest:
+    enabled: true
+    n_estimators: 200
+    max_depth: 15
+    class_weight: "balanced"
+    n_jobs: 4
+    min_samples_leaf: 5
+
+  xgboost:
+    enabled: true
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    use_scale_pos_weight: true
+    eval_metric: "aucpr"
+    early_stopping_rounds: 20
+    tree_method: "hist"
+    n_jobs: 4
+
+  autoencoder:
+    enabled: true
+    input_dim: null
+    encoder_dims: [128, 64, 32]
+    decoder_dims: [32, 64, 128]
+    latent_dim: 16
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 512
+    epochs: 50
+    patience: 5
+    train_on_legitimate_only: true
+    max_training_samples: 100000
+    anomaly_threshold_percentile: 95
+
+evaluation:
+  primary_metric: "average_precision"
+  threshold_optimization_metric: "f1"
+  threshold_range: [0.01, 0.99]
+  threshold_steps: 100
+
+risk_engine:
+  combination_method: "weighted_average"
+  supervised_weight: 0.7
+  anomaly_weight: 0.3
+  risk_categories:
+    low: [0.0, 0.3]
+    moderate: [0.3, 0.6]
+    high: [0.6, 0.85]
+    critical: [0.85, 1.0]
+
+database:
+  enabled: true
+  type: "sqlite"
+  sqlite_path: "artifacts/fortress.db"
+  max_history: 10000
+
+mlflow:
+  enabled: false
+  tracking_uri: "artifacts/mlruns"
+  experiment_name: "fortress-fraud-detection"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+streamlit:
+  page_title: "FORTRESS"
+  page_icon: "🏰"
+  layout: "wide"
+
