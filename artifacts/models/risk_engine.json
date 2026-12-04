@@ -1,0 +1,40 @@
+{
+  "thresholds": {
+    "low": 0.3,
+    "moderate": 0.6,
+    "high": 0.85
+  },
+  "weights": {
+    "supervised": 0.7,
+    "anomaly": 0.3
+  },
+  "is_calibrated": true,
+  "supervised_scaler": {
+    "data_min": [
+      0.000638625759165734
+    ],
+    "data_max": [
+      0.9990158081054688
+    ],
+    "scale": [
+      1.001625418663025
+    ],
+    "min_": [
+      -0.0006396637763828039
+    ]
+  },
+  "anomaly_scaler": {
+    "data_min": [
+      0.0
+    ],
+    "data_max": [
+      1.0
+    ],
+    "scale": [
+      1.0
+    ],
+    "min_": [
+      0.0
+    ]
+  }
+}
