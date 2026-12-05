@@ -155,6 +155,29 @@ with tab_curves:
         with c2:
             st.plotly_chart(style_plotly_fig(mc.plot_roc_comparison(), height=360), use_container_width=True)
         st.plotly_chart(style_plotly_fig(mc.plot_comparison_chart(), height=340), use_container_width=True)
+    elif cal_eval and "models" in cal_eval:
+        fig_bar = go.Figure()
+        m_names = list(cal_eval["models"].keys())
+        for metric_key, label_txt in [
+            ("pr_auc", "PR-AUC"),
+            ("roc_auc", "ROC-AUC"),
+            ("precision", "Precision"),
+            ("recall", "Recall"),
+            ("f1", "F1"),
+        ]:
+            fig_bar.add_trace(
+                go.Bar(
+                    name=label_txt,
+                    x=m_names,
+                    y=[cal_eval["models"][m].get(metric_key, 0.0) for m in m_names],
+                )
+            )
+        fig_bar.update_layout(barmode="group")
+        st.plotly_chart(
+            style_plotly_fig(fig_bar, height=380, title="Calibrated Held-Out Test Metric Comparison"),
+            use_container_width=True,
+        )
+        st.caption("Full PR/ROC curve arrays (`model_comparison.json`) are omitted from lightweight deployment bundles.")
     else:
         st.info("`model_comparison.json` unavailable for curve plots.")
 

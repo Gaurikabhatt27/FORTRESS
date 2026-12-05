@@ -1,0 +1,87 @@
+{
+  "partition": "validation",
+  "total_samples": 5000,
+  "positive_fraud_count": 144,
+  "val_correlation": {
+    "pearson_r": 0.16440419852733612,
+    "pearson_p": 1.2458941360893008e-31,
+    "spearman_rho": -0.14406768422962268,
+    "spearman_p": 1.3394051606607888e-24
+  },
+  "best_by_average_precision": "90:10",
+  "best_by_f1": "80:20",
+  "results": [
+    {
+      "weights": "100:0",
+      "supervised_weight": 1.0,
+      "anomaly_weight": 0.0,
+      "optimal_threshold": 0.61,
+      "average_precision": 0.5817209135449596,
+      "roc_auc": 0.9317882802489474,
+      "precision": 0.7,
+      "recall": 0.4861111111111111,
+      "f1": 0.5737704918032787,
+      "fpr": 0.006177924217462933
+    },
+    {
+      "weights": "90:10",
+      "supervised_weight": 0.9,
+      "anomaly_weight": 0.1,
+      "optimal_threshold": 0.62,
+      "average_precision": 0.5882898864410129,
+      "roc_auc": 0.9261552146256635,
+      "precision": 0.7444444444444445,
+      "recall": 0.4652777777777778,
+      "f1": 0.5726495726495727,
+      "fpr": 0.004736408566721581
+    },
+    {
+      "weights": "80:20",
+      "supervised_weight": 0.8,
+      "anomaly_weight": 0.2,
+      "optimal_threshold": 0.47000000000000003,
+      "average_precision": 0.5817541956655607,
+      "roc_auc": 0.9184471101043383,
+      "precision": 0.6341463414634146,
+      "recall": 0.5416666666666666,
+      "f1": 0.5842696629213483,
+      "fpr": 0.009266886326194398
+    },
+    {
+      "weights": "70:30",
+      "supervised_weight": 0.7,
+      "anomaly_weight": 0.3,
+      "optimal_threshold": 0.47000000000000003,
+      "average_precision": 0.546511949454914,
+      "roc_auc": 0.9099038417536153,
+      "precision": 0.6379310344827587,
+      "recall": 0.5138888888888888,
+      "f1": 0.5692307692307692,
+      "fpr": 0.008649093904448105
+    },
+    {
+      "weights": "60:40",
+      "supervised_weight": 0.6,
+      "anomaly_weight": 0.4,
+      "optimal_threshold": 0.46,
+      "average_precision": 0.48745701906532185,
+      "roc_auc": 0.8998561344499358,
+      "precision": 0.5294117647058824,
+      "recall": 0.5,
+      "f1": 0.5142857142857143,
+      "fpr": 0.013179571663920923
+    },
+    {
+      "weights": "50:50",
+      "supervised_weight": 0.5,
+      "anomaly_weight": 0.5,
+      "optimal_threshold": 0.55,
+      "average_precision": 0.38741149053792223,
+      "roc_auc": 0.8853480230642504,
+      "precision": 0.5046728971962616,
+      "recall": 0.375,
+      "f1": 0.4302788844621514,
+      "fpr": 0.010914332784184515
+    }
+  ]
+}

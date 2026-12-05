@@ -36,21 +36,29 @@ render_page_header(
 cfg = Config()
 svc = get_cached_prediction_service()
 processed_dir = cfg.get_data_dir("processed")
+explain_dir = cfg.get_artifacts_dir("explainability")
 
 supervised = [m for m in svc.get_available_models() if m != "autoencoder"]
-if not supervised or not (processed_dir / "X_val.npy").exists():
+val_path = processed_dir / "X_val.npy"
+compact_path = explain_dir / "shap_background_sample.npy"
+bg_path = val_path if val_path.exists() else (compact_path if compact_path.exists() else None)
+
+if not supervised or bg_path is None:
     st.info(
-        "SHAP explanations require a trained supervised model and processed validation data "
-        "(`data/processed/X_val.npy`). Run `prepare_data.py` and `train.py` first."
+        "SHAP explanations require a trained supervised model and a validation background sample "
+        "(`data/processed/X_val.npy` or `artifacts/explainability/shap_background_sample.npy`)."
     )
     st.stop()
 
-X_val = np.load(processed_dir / "X_val.npy")
+X_val = np.load(bg_path)
 feature_names = None
-fn_path = processed_dir / "feature_names.json"
-if fn_path.exists():
-    with open(fn_path, "r", encoding="utf-8") as fh:
-        feature_names = json.load(fh)
+for fn_candidate in (processed_dir / "feature_names.json", explain_dir / "feature_names.json"):
+    if fn_candidate.exists():
+        with open(fn_candidate, "r", encoding="utf-8") as fh:
+            feature_names = json.load(fh)
+        break
+if feature_names is None:
+    feature_names = svc.get_feature_names() or None
 
 sample_n = min(200, len(X_val))
 X_bg = X_val[:sample_n]
@@ -123,7 +131,12 @@ with tab_local:
                 y="Feature",
                 color="Direction",
                 orientation="h",
-                color_discrete_map={"increases fraud risk": "#88294B", "decreases fraud risk": "#06B6D4"},
+                color_discrete_map={
+                    "increases risk": "#88294B",
+                    "decreases risk": "#06B6D4",
+                    "increases fraud risk": "#88294B",
+                    "decreases fraud risk": "#06B6D4",
+                },
             )
             st.plotly_chart(
                 style_plotly_fig(fig_single, height=430, title=f"Local Attribution — Validation Row #{row_idx}"),

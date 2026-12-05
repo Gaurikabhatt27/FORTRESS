@@ -1,0 +1,830 @@
+{
+  "version": "v1",
+  "generated_at": "2026-11-28T17:15:16.789006+00:00",
+  "calibration_samples": 59054,
+  "validation_samples": 59054,
+  "models": {
+    "logistic_regression": {
+      "selected_method": "sigmoid",
+      "raw_validation": {
+        "brier_score": 0.124105,
+        "log_loss": 0.413686,
+        "ece": 0.255888,
+        "mean_predicted": 0.287232,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 13100,
+            "mean_predicted": 0.062243,
+            "empirical_fraud_rate": 0.006489
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 13516,
+            "mean_predicted": 0.146665,
+            "empirical_fraud_rate": 0.008434
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 10051,
+            "mean_predicted": 0.248048,
+            "empirical_fraud_rate": 0.013431
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 7476,
+            "mean_predicted": 0.346633,
+            "empirical_fraud_rate": 0.022071
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 5119,
+            "mean_predicted": 0.447218,
+            "empirical_fraud_rate": 0.029889
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 3435,
+            "mean_predicted": 0.546819,
+            "empirical_fraud_rate": 0.039884
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 2332,
+            "mean_predicted": 0.646429,
+            "empirical_fraud_rate": 0.073328
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 1614,
+            "mean_predicted": 0.747184,
+            "empirical_fraud_rate": 0.105328
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 1069,
+            "mean_predicted": 0.848605,
+            "empirical_fraud_rate": 0.145931
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 1342,
+            "mean_predicted": 0.962528,
+            "empirical_fraud_rate": 0.421013
+          }
+        ]
+      },
+      "sigmoid_validation": {
+        "brier_score": 0.025435,
+        "log_loss": 0.109164,
+        "ece": 0.004015,
+        "mean_predicted": 0.035359,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 55933,
+            "mean_predicted": 0.020079,
+            "empirical_fraud_rate": 0.018701
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 1654,
+            "mean_predicted": 0.135249,
+            "empirical_fraud_rate": 0.129988
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 500,
+            "mean_predicted": 0.242255,
+            "empirical_fraud_rate": 0.22
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 235,
+            "mean_predicted": 0.347266,
+            "empirical_fraud_rate": 0.289362
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 128,
+            "mean_predicted": 0.447861,
+            "empirical_fraud_rate": 0.328125
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 118,
+            "mean_predicted": 0.548269,
+            "empirical_fraud_rate": 0.389831
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 95,
+            "mean_predicted": 0.654258,
+            "empirical_fraud_rate": 0.473684
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 82,
+            "mean_predicted": 0.749686,
+            "empirical_fraud_rate": 0.463415
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 73,
+            "mean_predicted": 0.848522,
+            "empirical_fraud_rate": 0.534247
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 236,
+            "mean_predicted": 0.978574,
+            "empirical_fraud_rate": 0.855932
+          }
+        ],
+        "pr_auc": 0.327055,
+        "roc_auc": 0.822975
+      },
+      "isotonic_validation": {
+        "brier_score": 0.025753,
+        "log_loss": 0.10865,
+        "ece": 0.006106,
+        "mean_predicted": 0.035765,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 55596,
+            "mean_predicted": 0.017308,
+            "empirical_fraud_rate": 0.018203
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 1050,
+            "mean_predicted": 0.139044,
+            "empirical_fraud_rate": 0.112381
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 1069,
+            "mean_predicted": 0.223518,
+            "empirical_fraud_rate": 0.145931
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 454,
+            "mean_predicted": 0.356756,
+            "empirical_fraud_rate": 0.244493
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 175,
+            "mean_predicted": 0.448952,
+            "empirical_fraud_rate": 0.28
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 92,
+            "mean_predicted": 0.542279,
+            "empirical_fraud_rate": 0.315217
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 197,
+            "mean_predicted": 0.641911,
+            "empirical_fraud_rate": 0.406091
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 176,
+            "mean_predicted": 0.76246,
+            "empirical_fraud_rate": 0.5
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 203,
+            "mean_predicted": 0.846288,
+            "empirical_fraud_rate": 0.817734
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 42,
+            "mean_predicted": 0.999795,
+            "empirical_fraud_rate": 1.0
+          }
+        ],
+        "pr_auc": 0.310997,
+        "roc_auc": 0.822691
+      },
+      "operating_threshold_calibrated": 0.2,
+      "validation_f1_calibrated": 0.355636,
+      "operating_threshold_raw": 0.89,
+      "validation_f1_raw": 0.35476,
+      "fpr_operating_points_validation": {
+        "fpr_0.5pct": {
+          "threshold": 0.434476,
+          "recall": 0.216099,
+          "precision": 0.584795,
+          "f1": 0.315582
+        },
+        "fpr_1.0pct": {
+          "threshold": 0.267649,
+          "recall": 0.277688,
+          "precision": 0.473297,
+          "f1": 0.350017
+        },
+        "fpr_2.0pct": {
+          "threshold": 0.163421,
+          "recall": 0.345759,
+          "precision": 0.359147,
+          "f1": 0.352326
+        },
+        "fpr_5.0pct": {
+          "threshold": 0.086709,
+          "recall": 0.466234,
+          "precision": 0.233054,
+          "f1": 0.310767
+        }
+      }
+    },
+    "random_forest": {
+      "selected_method": "sigmoid",
+      "raw_validation": {
+        "brier_score": 0.07534,
+        "log_loss": 0.284937,
+        "ece": 0.197584,
+        "mean_predicted": 0.228928,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 15900,
+            "mean_predicted": 0.071027,
+            "empirical_fraud_rate": 0.003522
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 12097,
+            "mean_predicted": 0.151223,
+            "empirical_fraud_rate": 0.009837
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 16613,
+            "mean_predicted": 0.242299,
+            "empirical_fraud_rate": 0.013845
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 6618,
+            "mean_predicted": 0.343781,
+            "empirical_fraud_rate": 0.038229
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 3921,
+            "mean_predicted": 0.443769,
+            "empirical_fraud_rate": 0.06835
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 1929,
+            "mean_predicted": 0.544166,
+            "empirical_fraud_rate": 0.095386
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 978,
+            "mean_predicted": 0.644692,
+            "empirical_fraud_rate": 0.159509
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 446,
+            "mean_predicted": 0.744957,
+            "empirical_fraud_rate": 0.313901
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 194,
+            "mean_predicted": 0.849325,
+            "empirical_fraud_rate": 0.64433
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 358,
+            "mean_predicted": 0.95738,
+            "empirical_fraud_rate": 0.893855
+          }
+        ]
+      },
+      "sigmoid_validation": {
+        "brier_score": 0.023286,
+        "log_loss": 0.100487,
+        "ece": 0.005738,
+        "mean_predicted": 0.034078,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 55129,
+            "mean_predicted": 0.015152,
+            "empirical_fraud_rate": 0.016761
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 2075,
+            "mean_predicted": 0.138087,
+            "empirical_fraud_rate": 0.099277
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 711,
+            "mean_predicted": 0.242578,
+            "empirical_fraud_rate": 0.154712
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 313,
+            "mean_predicted": 0.344749,
+            "empirical_fraud_rate": 0.214058
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 178,
+            "mean_predicted": 0.444658,
+            "empirical_fraud_rate": 0.286517
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 117,
+            "mean_predicted": 0.543838,
+            "empirical_fraud_rate": 0.512821
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 69,
+            "mean_predicted": 0.64533,
+            "empirical_fraud_rate": 0.550725
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 67,
+            "mean_predicted": 0.748036,
+            "empirical_fraud_rate": 0.716418
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 91,
+            "mean_predicted": 0.852726,
+            "empirical_fraud_rate": 0.736264
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 304,
+            "mean_predicted": 0.971043,
+            "empirical_fraud_rate": 0.921053
+          }
+        ],
+        "pr_auc": 0.407288,
+        "roc_auc": 0.853558
+      },
+      "isotonic_validation": {
+        "brier_score": 0.023454,
+        "log_loss": 0.100782,
+        "ece": 0.006615,
+        "mean_predicted": 0.03408,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 55282,
+            "mean_predicted": 0.014841,
+            "empirical_fraud_rate": 0.016913
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 1989,
+            "mean_predicted": 0.144336,
+            "empirical_fraud_rate": 0.101056
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 658,
+            "mean_predicted": 0.247316,
+            "empirical_fraud_rate": 0.159574
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 138,
+            "mean_predicted": 0.359864,
+            "empirical_fraud_rate": 0.188406
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 343,
+            "mean_predicted": 0.460655,
+            "empirical_fraud_rate": 0.271137
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 51,
+            "mean_predicted": 0.553476,
+            "empirical_fraud_rate": 0.509804
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 80,
+            "mean_predicted": 0.614583,
+            "empirical_fraud_rate": 0.4875
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 69,
+            "mean_predicted": 0.766835,
+            "empirical_fraud_rate": 0.623188
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 161,
+            "mean_predicted": 0.853368,
+            "empirical_fraud_rate": 0.73913
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 283,
+            "mean_predicted": 0.943203,
+            "empirical_fraud_rate": 0.932862
+          }
+        ],
+        "pr_auc": 0.39382,
+        "roc_auc": 0.853604
+      },
+      "operating_threshold_calibrated": 0.29,
+      "validation_f1_calibrated": 0.41368,
+      "operating_threshold_raw": 0.67,
+      "validation_f1_raw": 0.413008,
+      "fpr_operating_points_validation": {
+        "fpr_0.5pct": {
+          "threshold": 0.400172,
+          "recall": 0.293895,
+          "precision": 0.659394,
+          "f1": 0.406577
+        },
+        "fpr_1.0pct": {
+          "threshold": 0.288584,
+          "recall": 0.340357,
+          "precision": 0.526316,
+          "f1": 0.413386
+        },
+        "fpr_2.0pct": {
+          "threshold": 0.198308,
+          "recall": 0.39168,
+          "precision": 0.387908,
+          "f1": 0.389785
+        },
+        "fpr_5.0pct": {
+          "threshold": 0.103897,
+          "recall": 0.496488,
+          "precision": 0.243379,
+          "f1": 0.326639
+        }
+      }
+    },
+    "xgboost": {
+      "selected_method": "sigmoid",
+      "raw_validation": {
+        "brier_score": 0.078901,
+        "log_loss": 0.284025,
+        "ece": 0.187693,
+        "mean_predicted": 0.219037,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 19827,
+            "mean_predicted": 0.060811,
+            "empirical_fraud_rate": 0.002976
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 17030,
+            "mean_predicted": 0.145504,
+            "empirical_fraud_rate": 0.006929
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 8620,
+            "mean_predicted": 0.24442,
+            "empirical_fraud_rate": 0.017865
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 4522,
+            "mean_predicted": 0.346103,
+            "empirical_fraud_rate": 0.028306
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 2853,
+            "mean_predicted": 0.446808,
+            "empirical_fraud_rate": 0.056782
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 2082,
+            "mean_predicted": 0.546596,
+            "empirical_fraud_rate": 0.069645
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 1531,
+            "mean_predicted": 0.646512,
+            "empirical_fraud_rate": 0.100588
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 1092,
+            "mean_predicted": 0.7467,
+            "empirical_fraud_rate": 0.158425
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 691,
+            "mean_predicted": 0.843255,
+            "empirical_fraud_rate": 0.270622
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 806,
+            "mean_predicted": 0.96622,
+            "empirical_fraud_rate": 0.708437
+          }
+        ]
+      },
+      "sigmoid_validation": {
+        "brier_score": 0.02211,
+        "log_loss": 0.092105,
+        "ece": 0.005319,
+        "mean_predicted": 0.033907,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 55135,
+            "mean_predicted": 0.012762,
+            "empirical_fraud_rate": 0.014238
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 1895,
+            "mean_predicted": 0.139135,
+            "empirical_fraud_rate": 0.109763
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 699,
+            "mean_predicted": 0.243714,
+            "empirical_fraud_rate": 0.198856
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 335,
+            "mean_predicted": 0.343597,
+            "empirical_fraud_rate": 0.262687
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 177,
+            "mean_predicted": 0.446452,
+            "empirical_fraud_rate": 0.322034
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 124,
+            "mean_predicted": 0.548231,
+            "empirical_fraud_rate": 0.314516
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 104,
+            "mean_predicted": 0.650122,
+            "empirical_fraud_rate": 0.480769
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 85,
+            "mean_predicted": 0.750717,
+            "empirical_fraud_rate": 0.6
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 116,
+            "mean_predicted": 0.856083,
+            "empirical_fraud_rate": 0.732759
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 384,
+            "mean_predicted": 0.968467,
+            "empirical_fraud_rate": 0.908854
+          }
+        ],
+        "pr_auc": 0.460416,
+        "roc_auc": 0.887898
+      },
+      "isotonic_validation": {
+        "brier_score": 0.022247,
+        "log_loss": 0.092418,
+        "ece": 0.006358,
+        "mean_predicted": 0.034022,
+        "base_rate": 0.031344,
+        "reliability_bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "count": 55279,
+            "mean_predicted": 0.012542,
+            "empirical_fraud_rate": 0.014508
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 1296,
+            "mean_predicted": 0.128375,
+            "empirical_fraud_rate": 0.097994
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "count": 963,
+            "mean_predicted": 0.224908,
+            "empirical_fraud_rate": 0.160955
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "count": 474,
+            "mean_predicted": 0.370122,
+            "empirical_fraud_rate": 0.257384
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "count": 281,
+            "mean_predicted": 0.432665,
+            "empirical_fraud_rate": 0.313167
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "count": 16,
+            "mean_predicted": 0.532544,
+            "empirical_fraud_rate": 0.25
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "count": 147,
+            "mean_predicted": 0.611076,
+            "empirical_fraud_rate": 0.421769
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "count": 14,
+            "mean_predicted": 0.766367,
+            "empirical_fraud_rate": 0.428571
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "count": 216,
+            "mean_predicted": 0.832958,
+            "empirical_fraud_rate": 0.694444
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "count": 368,
+            "mean_predicted": 0.942514,
+            "empirical_fraud_rate": 0.910326
+          }
+        ],
+        "pr_auc": 0.445729,
+        "roc_auc": 0.887298
+      },
+      "operating_threshold_calibrated": 0.26,
+      "validation_f1_calibrated": 0.454786,
+      "operating_threshold_raw": 0.79,
+      "validation_f1_raw": 0.45338,
+      "fpr_operating_points_validation": {
+        "fpr_0.5pct": {
+          "threshold": 0.457778,
+          "recall": 0.324149,
+          "precision": 0.681818,
+          "f1": 0.439399
+        },
+        "fpr_1.0pct": {
+          "threshold": 0.312252,
+          "recall": 0.382496,
+          "precision": 0.554859,
+          "f1": 0.45283
+        },
+        "fpr_2.0pct": {
+          "threshold": 0.20435,
+          "recall": 0.461912,
+          "precision": 0.430297,
+          "f1": 0.445545
+        },
+        "fpr_5.0pct": {
+          "threshold": 0.100229,
+          "recall": 0.575905,
+          "precision": 0.272634,
+          "f1": 0.370075
+        }
+      }
+    }
+  }
+}

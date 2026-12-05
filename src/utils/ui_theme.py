@@ -448,14 +448,14 @@ def apply_fintech_theme() -> None:
     )
 
 
-def render_navigation_rail(status_ok: bool = True) -> None:
+def render_navigation_rail(status_ok: bool = True, status_label: Optional[str] = None) -> None:
     """Render two-state left navigation rail (212px expanded <-> 76px icon-only collapsed)."""
     if "sidebar_collapsed" not in st.session_state:
         st.session_state.sidebar_collapsed = False
     collapsed = bool(st.session_state.sidebar_collapsed)
 
     dot_cls = "dot-green" if status_ok else "dot-amber"
-    status_txt = "All Systems Online" if status_ok else "Check Pipeline Status"
+    status_txt = status_label or ("All Systems Online" if status_ok else "Check Pipeline Status")
 
     if collapsed:
         st.markdown(

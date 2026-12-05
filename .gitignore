@@ -1,9 +1,17 @@
 data/raw/
 data/processed/
 *.csv
-artifacts/models/
-artifacts/preprocessors/
-artifacts/reports/
+# artifacts/models/
+# artifacts/preprocessors/
+artifacts/reports/*
+!artifacts/reports/.gitkeep
+!artifacts/reports/calibrated_test_evaluation.json
+!artifacts/reports/calibrated_test_evaluation.csv
+!artifacts/reports/calibration_report.json
+!artifacts/reports/data_quality_report.json
+!artifacts/reports/eda_summary.json
+!artifacts/reports/evaluation_details.json
+!artifacts/reports/weight_sweep_validation.json
 artifacts/fortress.db
 artifacts/mlruns/
 .env
@@ -28,7 +36,7 @@ test_results.txt
 htmlcov/
 
 # Model calibration and backup artifacts
-artifacts/calibration/
+# artifacts/calibration/
 artifacts/backups/
 artifacts/*.joblib
 artifacts/*.pkl
@@ -42,4 +50,4 @@ build/
 dist/
 
 # Generated training metadata
-artifacts/metadata/
+# artifacts/metadata/

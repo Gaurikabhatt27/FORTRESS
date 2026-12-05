@@ -206,8 +206,8 @@ def _inject_command_center_css() -> None:
     )
 
 
-def _compute_partition_fraud_trend(cfg: Config) -> Tuple[List[str], List[float], float]:
-    """Compute real fraud rates across the 4 chronological partitions if prepared."""
+def _compute_partition_fraud_trend(cfg: Config, eval_details: dict | None = None) -> Tuple[List[str], List[float], float]:
+    """Compute real fraud rates across chronological partitions from prepared arrays or saved reports."""
     proc = cfg.get_data_dir("processed")
     labels, rates = [], []
     total_pos, total_n = 0, 0
@@ -222,15 +222,36 @@ def _compute_partition_fraud_trend(cfg: Config) -> Tuple[List[str], List[float],
                 rates.append(round(100.0 * pos / n, 3))
                 total_pos += pos
                 total_n += n
+    if not labels and eval_details and "partition_summary" in eval_details:
+        ps = eval_details["partition_summary"]
+        for key, label in [("validation", "Val (10%)"), ("test", "Test (10%)")]:
+            part = ps.get(key, {})
+            n = int(part.get("total_samples", 0))
+            pos = int(part.get("positive_fraud_count", 0))
+            if n > 0:
+                labels.append(label)
+                rates.append(round(100.0 * pos / n, 3))
+                total_pos += pos
+                total_n += n
     mean_rate = round(100.0 * total_pos / total_n, 3) if total_n > 0 else 0.0
     return labels, rates, mean_rate
 
 
-def _get_best_test_roc_auc(eval_details: dict | None, comp_report: dict | None) -> Tuple[str, str]:
+def _get_best_test_roc_auc(
+    cal_eval: dict | None,
+    eval_details: dict | None,
+    comp_report: dict | None,
+) -> Tuple[str, str]:
     """Extract highest held-out test ROC-AUC from real saved evaluation reports."""
     best_val = None
     best_model = None
-    if eval_details and "models" in eval_details:
+    if cal_eval and "models" in cal_eval:
+        for name, m in cal_eval["models"].items():
+            roc = m.get("roc_auc")
+            if roc is not None and (best_val is None or float(roc) > best_val):
+                best_val = float(roc)
+                best_model = name
+    elif eval_details and "models" in eval_details:
         for name, m in eval_details["models"].items():
             roc = (m.get("test_metrics") or {}).get("roc_auc")
             if roc is not None and (best_val is None or roc > best_val):
@@ -244,8 +265,8 @@ def _get_best_test_roc_auc(eval_details: dict | None, comp_report: dict | None) 
                     best_val = roc
                     best_model = name
     if best_val is None:
-        return "N/A", "Run evaluate.py"
-    return f"{best_val:.2f}", f"AUC · {best_model}"
+        return "N/A", "Run evaluate_calibrated.py"
+    return f"{best_val:.2f}", f"ROC-AUC · {best_model}"
 
 
 def main() -> None:
@@ -256,23 +277,37 @@ def main() -> None:
     svc = get_cached_prediction_service()
     loaded_models = svc.get_available_models()
     n_features = len(svc.get_feature_names())
-    file_report = validate_files(cfg.get_data_dir("raw"))
     eda_summary = load_json_report("eda_summary.json")
+    cal_eval = load_json_report("calibrated_test_evaluation.json")
     eval_details = load_json_report("evaluation_details.json")
     comp_report = load_json_report("model_comparison.json")
 
-    system_ok = bool(loaded_models) and file_report.is_valid
+    inference_ready = bool(loaded_models) and (svc._preprocessor is not None) and (n_features > 0)
+    reports_ready = bool(eda_summary) and bool(cal_eval or eval_details or comp_report)
+    shap_ready = (
+        (cfg.get_data_dir("processed") / "X_val.npy").exists()
+        or (cfg.get_artifacts_dir("explainability") / "shap_background_sample.npy").exists()
+    )
+
+    if not inference_ready:
+        system_status = "Unavailable"
+        dot_cls = "dot-amber"
+    elif reports_ready and shap_ready:
+        system_status = "Ready"
+        dot_cls = "dot-green"
+    else:
+        system_status = "Partially Ready"
+        dot_cls = "dot-amber"
+
     apply_fintech_theme()
     _inject_command_center_css()
-    render_navigation_rail(status_ok=system_ok)
+    render_navigation_rail(status_ok=inference_ready, status_label=system_status)
 
     # Top-Right Status Bar
-    dot_cls = "dot-green" if system_ok else "dot-amber"
-    live_txt = "Live" if system_ok else "Setup Needed"
     st.markdown(
         f"""
         <div class="cc-topbar">
-            <span class="cc-live-badge"><span class="{dot_cls}"></span>{live_txt}</span>
+            <span class="cc-live-badge"><span class="{dot_cls}"></span>{system_status}</span>
             <span class="cc-pill">{len(loaded_models)}/4 Models · {n_features} Features</span>
         </div>
         """,
@@ -311,7 +346,7 @@ def main() -> None:
     fraud_tx = eda_summary.get("fraud_count", 0) if eda_summary else 0
     fraud_pct = eda_summary.get("fraud_percentage", 0.0) if eda_summary else 0.0
     legit_pct = max(0.0, 100.0 - float(fraud_pct)) if eda_summary else 0.0
-    best_auc_str, best_auc_lbl = _get_best_test_roc_auc(eval_details, comp_report)
+    best_auc_str, best_auc_lbl = _get_best_test_roc_auc(cal_eval, eval_details, comp_report)
 
     k1, k2, k3, k4 = st.columns(4, gap="medium")
     with k1:
@@ -391,7 +426,7 @@ def main() -> None:
     p1, p2, p3 = st.columns([1.15, 1.0, 1.05], gap="medium")
 
     with p1:
-        labels, rates, mean_rate = _compute_partition_fraud_trend(cfg)
+        labels, rates, mean_rate = _compute_partition_fraud_trend(cfg, eval_details=eval_details)
         fig_trend = go.Figure()
         if labels:
             fig_trend.add_trace(
@@ -523,19 +558,27 @@ def main() -> None:
             with hl:
                 st.markdown("**System Health**")
             with hr:
+                hdr_color = "#34D399" if system_status == "Ready" else ("#F59E0B" if system_status == "Partially Ready" else "#FB7185")
                 st.markdown(
-                    f'<div style="text-align:right;font-size:0.78rem;font-weight:600;color:#34D399;">'
-                    f'<span class="{dot_cls}"></span> {"Healthy" if system_ok else "Degraded"}</div>',
+                    f'<div style="text-align:right;font-size:0.78rem;font-weight:600;color:{hdr_color};">'
+                    f'<span class="{dot_cls}"></span> {system_status}</div>',
                     unsafe_allow_html=True,
                 )
             db_txt = "Connected" if cfg.database.enabled else "Disabled"
-            eval_txt = "Available" if (eval_details or comp_report) else "Pending"
+            hist_txt = "Available" if eda_summary else "Missing"
+            eval_txt = "Available" if (cal_eval or eval_details or comp_report) else "Missing"
+            shap_txt = "Available" if shap_ready else "Missing"
+            pipe_txt = f"{n_features} Features" if (svc._preprocessor is not None and n_features > 0) else "Unavailable"
+            api_txt = f"FastAPI :{cfg.api.port}"
             st.markdown(
                 f"""
                 <div class="cc-health-row"><span style="color:#94A3B8;">Models Loaded</span><span style="color:#F8FAFC;font-weight:600;">{len(loaded_models)}/4</span></div>
-                <div class="cc-health-row"><span style="color:#94A3B8;">Features</span><span style="color:#F8FAFC;font-weight:600;">{n_features}</span></div>
+                <div class="cc-health-row"><span style="color:#94A3B8;">Feature Pipeline</span><span style="color:#F8FAFC;font-weight:600;">{pipe_txt}</span></div>
                 <div class="cc-health-row"><span style="color:#94A3B8;">Database</span><span style="color:#20D9F2;font-weight:600;">{db_txt}</span></div>
-                <div class="cc-health-row"><span style="color:#94A3B8;">Eval Report</span><span style="color:#20D9F2;font-weight:600;">{eval_txt}</span></div>
+                <div class="cc-health-row"><span style="color:#94A3B8;">Historical Reports</span><span style="color:#20D9F2;font-weight:600;">{hist_txt}</span></div>
+                <div class="cc-health-row"><span style="color:#94A3B8;">Evaluation Reports</span><span style="color:#20D9F2;font-weight:600;">{eval_txt}</span></div>
+                <div class="cc-health-row"><span style="color:#94A3B8;">SHAP Explainability</span><span style="color:#20D9F2;font-weight:600;">{shap_txt}</span></div>
+                <div class="cc-health-row"><span style="color:#94A3B8;">Prediction API</span><span style="color:#CBD5E1;font-weight:600;">{api_txt}</span></div>
                 """,
                 unsafe_allow_html=True,
             )

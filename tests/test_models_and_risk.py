@@ -568,3 +568,21 @@ def test_batch_prediction_csv_export_schema_and_values(tmp_path):
     assert float(parsed.loc[0, "raw_fraud_probability"]) == results[0].raw_fraud_probability
     assert pd.isna(parsed.loc[0, "anomaly_score"])
     assert parsed.loc[0, "anomaly_status"] == "unavailable"
+
+
+def test_shap_compact_background_and_missing_report_handling():
+    import json
+    from pathlib import Path
+    from src.utils.ui_theme import load_json_report
+
+    # Missing report returns None cleanly without raising
+    assert load_json_report("nonexistent_report_xyz.json") is None
+
+    # Compact SHAP background matches 448-feature schema if present
+    bg_path = Path("artifacts/explainability/shap_background_sample.npy")
+    fn_path = Path("artifacts/explainability/feature_names.json")
+    assert bg_path.exists() and fn_path.exists()
+    bg = np.load(bg_path)
+    fnames = json.loads(fn_path.read_text(encoding="utf-8"))
+    assert bg.ndim == 2 and bg.shape[1] == 448
+    assert len(fnames) == 448

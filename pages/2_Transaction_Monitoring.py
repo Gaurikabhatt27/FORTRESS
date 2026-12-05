@@ -118,7 +118,7 @@ with detail_col:
                 ("Fraud Probability", f"{row['fraud_probability']:.4f}", "default"),
                 ("Autoencoder Anomaly", anom_str, "default"),
                 ("Hybrid Risk Score", f"{row['risk_score']:.4f}", "burgundy"),
-                ("Label (@0.50)", str(row["prediction_label"]), "default"),
+                ("Classification Label", str(row["prediction_label"]), "default"),
             ]
         )
         with st.expander("Transaction Payload (JSON)", expanded=True):

@@ -39,6 +39,7 @@ init_db({"database": cfg.database.to_dict()})
 history = PredictionHistory({"database": cfg.database.to_dict()})
 
 eda_summary = load_json_report("eda_summary.json")
+cal_eval = load_json_report("calibrated_test_evaluation.json")
 comparison_report = load_json_report("model_comparison.json")
 
 # --- Top Asymmetric Briefing Strip ---
@@ -99,7 +100,26 @@ if eda_summary:
             st.plotly_chart(style_plotly_fig(fig_class, height=300, title="Class Distribution"), use_container_width=True)
 
     with col_r:
-        if comparison_report:
+        if cal_eval and isinstance(cal_eval.get("models"), dict):
+            rows = [
+                {
+                    "Model": name,
+                    "Precision": vals.get("precision"),
+                    "Recall": vals.get("recall"),
+                    "F1": vals.get("f1"),
+                    "PR-AUC": vals.get("pr_auc"),
+                    "ROC-AUC": vals.get("roc_auc"),
+                }
+                for name, vals in cal_eval["models"].items()
+                if isinstance(vals, dict)
+            ]
+            if rows:
+                render_styled_table(
+                    pd.DataFrame(rows).sort_values("PR-AUC", ascending=False),
+                    bar_cols=["PR-AUC", "ROC-AUC"],
+                    float_decimals=4,
+                )
+        elif comparison_report:
             models_data = comparison_report.get("models", comparison_report)
             if isinstance(models_data, dict):
                 rows = [
@@ -121,7 +141,7 @@ if eda_summary:
                         float_decimals=4,
                     )
         else:
-            st.info("No saved model evaluation results yet. Run `python scripts/train.py` and `python scripts/evaluate.py`.")
+            st.info("No saved model evaluation results yet. Run `python scripts/train.py` and `python scripts/evaluate_calibrated.py`.")
 else:
     st.info(
         "No historical dataset summary found (`artifacts/reports/eda_summary.json`). "
@@ -148,7 +168,7 @@ else:
                     ("Mean Hybrid Risk Score", f"{stats.get('avg_risk_score', 0.0):.4f}", "burgundy"),
                 ]
             )
-            by_cat = stats.get("by_risk_category", {})
+            by_cat = stats.get("by_category") or stats.get("by_risk_category", {})
             if by_cat:
                 fig_cat = px.bar(
                     x=list(by_cat.keys()),
